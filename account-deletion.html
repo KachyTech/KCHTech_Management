@@ -4,42 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#635bff">
-    <meta name="description" content="Request permanent deletion of your Kornectt account and associated personal data.">
+    <meta name="description" content="Securely request permanent deletion of your Kornectt account.">
     <title>Kornectt Account Deletion | KCHTech Management</title>
     <link rel="stylesheet" href="style.css">
     <style>
         .deletion-container {
-            max-width: 850px;
-            margin: 60px auto;
-            padding: 24px;
+            max-width: 760px;
+            margin: 55px auto;
+            padding: 20px;
         }
         .deletion-card {
-            padding: 32px;
+            padding: 30px;
             border-radius: 24px;
-            background: linear-gradient(135deg, rgba(99,91,255,.14), rgba(0,210,255,.09), rgba(255,80,180,.08));
+            background: linear-gradient(135deg, rgba(99,91,255,.17), rgba(0,210,255,.10), rgba(255,80,180,.10));
             border: 1px solid rgba(140,140,255,.3);
             backdrop-filter: blur(16px);
         }
-        .deletion-card h1 { margin-bottom: 16px; }
-        .deletion-card h2 { margin-top: 28px; }
-        .deletion-card li { margin: 10px 0; line-height: 1.7; }
-        .deletion-button {
-            display: inline-block;
-            margin-top: 22px;
-            padding: 15px 24px;
-            border-radius: 14px;
+        .deletion-card h1 { margin-bottom: 14px; }
+        .deletion-card h2 { margin-top: 25px; }
+        .deletion-card li { margin: 9px 0; line-height: 1.6; }
+        .deletion-card input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 10px 0 17px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(140,140,255,.4);
+            background: rgba(20,20,45,.65);
+            color: inherit;
+            font-size: 16px;
+        }
+        .deletion-card button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            border: 0;
+            border-radius: 12px;
             background: #635bff;
             color: white;
-            text-decoration: none;
+            font-size: 15px;
             font-weight: 700;
+            cursor: pointer;
         }
+        .deletion-card button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+        .danger-button { background: #d93645 !important; }
         .deletion-warning {
             padding: 16px;
-            margin-top: 22px;
+            margin: 22px 0;
             border-left: 4px solid #e5484d;
-            background: rgba(229,72,77,.09);
+            background: rgba(229,72,77,.10);
             border-radius: 10px;
         }
+        .form-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(140,140,255,.25);
+        }
+        .status-message {
+            margin-top: 16px;
+            padding: 13px;
+            border-radius: 10px;
+            background: rgba(99,91,255,.12);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        [hidden] { display: none !important; }
+        .small-note { font-size: 13px; opacity: .8; }
     </style>
 </head>
 <body>
@@ -57,54 +91,75 @@
             <p class="product-status">ACCOUNT AND DATA CONTROL</p>
             <h1>Delete Your Kornectt Account</h1>
             <p>
-                You can request permanent deletion of your Kornectt account
-                and associated personal data even if you cannot access the app.
+                Use this secure form to permanently delete your Kornectt
+                account and associated account data. You do not need to
+                access the Kornectt app to submit your request.
             </p>
 
-            <h2>How to request deletion</h2>
-            <ol>
-                <li>Tap the WhatsApp request button below.</li>
-                <li>Send your Kornectt KCH ID and the email address registered to your account.</li>
-                <li>Our support team will guide you through account ownership verification.</li>
-                <li>Once verified, your deletion request will be processed.</li>
-            </ol>
-
-            <a class="deletion-button"
-               href="https://wa.me/2348105814473?text=Hello%20KCHTech%20Management%2C%20I%20want%20to%20request%20permanent%20deletion%20of%20my%20Kornectt%20account.%20My%20KCH%20ID%20is%3A%20"
-               target="_blank"
-               rel="noopener noreferrer">
-                Request Account Deletion
-            </a>
-
             <div class="deletion-warning">
-                <strong>Important: Permanent and irreversible deletion</strong>
+                <strong>Warning: Permanent and irreversible deletion</strong>
                 <p>
-                    Account deletion is permanent and cannot be reversed.
-                    Your profile, messages, connections and associated account
-                    data will be deleted. You may lose access to this information.
+                    Your account, profile, connections, messages and
+                    associated account data will be permanently deleted.
+                    This action cannot be undone.
                 </p>
             </div>
 
-            <h2>What data is deleted?</h2>
+            <div id="email-section" class="form-section">
+                <h2>Step 1 — Verify your email</h2>
+                <label for="email">Email address registered to Kornectt</label>
+                <input id="email" type="email" autocomplete="email"
+                       placeholder="Enter your registered email" required>
+                <button id="send-code">Send Verification Code</button>
+            </div>
+
+            <div id="verify-section" class="form-section" hidden>
+                <h2>Step 2 — Enter verification code</h2>
+                <p>Check your email for the verification code.</p>
+                <label for="otp">Email verification code</label>
+                <input id="otp" inputmode="numeric" autocomplete="one-time-code"
+                       placeholder="Enter your code" maxlength="10">
+                <button id="verify-code">Verify Email</button>
+                <p class="small-note">
+                    If you do not receive the code, check your spam folder.
+                </p>
+            </div>
+
+            <div id="delete-section" class="form-section" hidden>
+                <h2>Step 3 — Confirm permanent deletion</h2>
+                <p>Your email has been verified.</p>
+                <label for="confirmation">
+                    Type DELETE MY ACCOUNT to confirm:
+                </label>
+                <input id="confirmation" type="text"
+                       placeholder="DELETE MY ACCOUNT"
+                       autocomplete="off">
+                <button id="delete-account" class="danger-button">
+                    Permanently Delete My Account
+                </button>
+                <p class="small-note">
+                    Do not continue unless you understand that this action
+                    is permanent and cannot be reversed.
+                </p>
+            </div>
+
+            <div id="status" class="status-message" role="status"
+                 aria-live="polite" hidden></div>
+
+            <h2>Data affected by deletion</h2>
             <ul>
-                <li>Your Kornectt account and profile information.</li>
-                <li>Your connections and associated messages.</li>
-                <li>Your Moments and associated media.</li>
+                <li>Account and profile information.</li>
+                <li>Connections and associated messages.</li>
+                <li>Moments and associated media.</li>
                 <li>Other account-linked data, subject to applicable legal obligations.</li>
             </ul>
 
             <h2>Data retention</h2>
             <p>
-                Information that must be retained for legal, security or
-                legitimate regulatory reasons may be kept for the period
-                required by applicable law. Any retained information will
-                be handled according to the Kornectt Privacy Policy.
-            </p>
-
-            <h2>Need help?</h2>
-            <p>
-                Contact KCHTech Management through the WhatsApp request
-                button above if you need assistance with your deletion request.
+                Certain information may be retained where legally required
+                or necessary for legitimate security and regulatory purposes.
+                Any retained information will be handled according to the
+                Kornectt Privacy Policy.
             </p>
 
             <p><a href="privacy.html">Read our Privacy Policy</a></p>
@@ -117,5 +172,160 @@
         <a href="terms.html">Terms of Service</a>
         <a href="account-deletion.html">Kornectt Account Deletion</a>
     </footer>
+
+    <script type="module">
+        import { createClient } from
+            'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        const supabase = createClient(
+            'https://qnwrrbrokyagecsfairy.supabase.co',
+            'sb_publishable_kmKCLIbNfvOKX7ub7zQWsg_085zXLLI',
+            {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: false
+                }
+            }
+        );
+
+        const emailInput = document.getElementById('email');
+        const otpInput = document.getElementById('otp');
+        const confirmationInput = document.getElementById('confirmation');
+        const statusBox = document.getElementById('status');
+
+        const emailSection = document.getElementById('email-section');
+        const verifySection = document.getElementById('verify-section');
+        const deleteSection = document.getElementById('delete-section');
+
+        const sendButton = document.getElementById('send-code');
+        const verifyButton = document.getElementById('verify-code');
+        const deleteButton = document.getElementById('delete-account');
+
+        let verifiedEmail = '';
+
+        function showStatus(message) {
+            statusBox.textContent = message;
+            statusBox.hidden = false;
+        }
+
+        function setBusy(button, busy, text) {
+            button.disabled = busy;
+            if (busy) {
+                button.dataset.originalText = button.textContent;
+                button.textContent = text;
+            } else {
+                button.textContent =
+                    button.dataset.originalText || button.textContent;
+            }
+        }
+
+        sendButton.addEventListener('click', async () => {
+            const email = emailInput.value.trim().toLowerCase();
+
+            if (!email || !emailInput.checkValidity()) {
+                showStatus('Please enter a valid registered email address.');
+                return;
+            }
+
+            setBusy(sendButton, true, 'Sending code...');
+
+            try {
+                const { error } = await supabase.auth.signInWithOtp({
+                    email,
+                    options: {
+                        shouldCreateUser: false
+                    }
+                });
+
+                if (error) throw error;
+
+                verifiedEmail = email;
+                verifySection.hidden = false;
+                showStatus('If this email belongs to an existing Kornectt account, a verification code has been sent.');
+            } catch (error) {
+                showStatus(error.message || 'Could not send the verification code. Please try again.');
+            } finally {
+                setBusy(sendButton, false);
+            }
+        });
+
+        verifyButton.addEventListener('click', async () => {
+            const token = otpInput.value.trim();
+
+            if (!verifiedEmail || !token) {
+                showStatus('Enter the verification code sent to your email.');
+                return;
+            }
+
+            setBusy(verifyButton, true, 'Verifying...');
+
+            try {
+                const { data, error } = await supabase.auth.verifyOtp({
+                    email: verifiedEmail,
+                    token,
+                    type: 'email'
+                });
+
+                if (error) throw error;
+                if (!data.session || !data.user) {
+                    throw new Error('Email verification did not create a valid session.');
+                }
+
+                verifySection.hidden = true;
+                deleteSection.hidden = false;
+                emailInput.disabled = true;
+
+                showStatus('Email verified. You can now confirm permanent account deletion.');
+            } catch (error) {
+                showStatus(error.message || 'Verification failed. Check the code and try again.');
+            } finally {
+                setBusy(verifyButton, false);
+            }
+        });
+
+        deleteButton.addEventListener('click', async () => {
+            if (confirmationInput.value.trim() !== 'DELETE MY ACCOUNT') {
+                showStatus('Type DELETE MY ACCOUNT exactly to confirm.');
+                return;
+            }
+
+            const accepted = window.confirm(
+                'FINAL WARNING: Your Kornectt account and associated data will be permanently deleted. This cannot be undone. Continue?'
+            );
+
+            if (!accepted) return;
+
+            setBusy(deleteButton, true, 'Deleting account...');
+
+            try {
+                const { data, error } = await supabase.functions.invoke(
+                    'delete-account',
+                    {
+                        body: {
+                            confirmation: 'DELETE_MY_ACCOUNT'
+                        }
+                    }
+                );
+
+                if (error) throw error;
+                if (!data || data.success !== true) {
+                    throw new Error(data?.error || 'Account deletion was not confirmed.');
+                }
+
+                await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+
+                deleteSection.hidden = true;
+                showStatus('Your Kornectt account deletion has been completed successfully.');
+            } catch (error) {
+                showStatus(
+                    error.message ||
+                    'Account deletion failed. Please try again.'
+                );
+            } finally {
+                setBusy(deleteButton, false);
+            }
+        });
+    </script>
 </body>
 </html>
